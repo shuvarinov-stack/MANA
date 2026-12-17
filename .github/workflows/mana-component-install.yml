@@ -8,6 +8,7 @@ on:
       - 'tools/inspect_components.py'
       - 'tools/prepare_lab_packages.py'
       - 'tools/run_component_lab.sh'
+      - 'tools/repack_zapret_lab.py'
       - '.github/workflows/mana-component-install.yml'
 permissions:
   contents: read
@@ -36,6 +37,8 @@ jobs:
         run: python3 tools/inspect_components.py --cache "$RUNNER_TEMP/mana-components" --report "$RUNNER_TEMP/metadata.json"
       - name: Prepare eligible IPK groups
         run: python3 tools/prepare_lab_packages.py --cache "$RUNNER_TEMP/mana-components" --report "$RUNNER_TEMP/metadata.json" --out "$RUNNER_TEMP/mana-groups"
+      - name: Build lab-only Zapret ARM64 derivative
+        run: python3 tools/repack_zapret_lab.py --cache "$RUNNER_TEMP/mana-components" --groups "$RUNNER_TEMP/mana-groups"
       - name: Resolve official dependencies and install in offline containers
         id: install
         continue-on-error: true

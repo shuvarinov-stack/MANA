@@ -17,7 +17,7 @@ for group in "$groups"/*; do
     --security-opt=no-new-privileges --pids-limit 120 --memory 480m \
     -v "$group:/packages:ro" -v "$deps:/cache:rw" "$image" /bin/sh -ec '
       mkdir -p /var/lock /var/opkg-lists /etc/opkg
-      printf "arch aarch64_cortex-a53 200\n" >/etc/opkg/mana-lab.conf
+      printf "arch all 1\narch noarch 1\narch aarch64_generic 100\narch aarch64_cortex-a53 200\n" >/etc/opkg/mana-lab.conf
       grep -Eq "^option check_signature([[:space:]]|$)" /etc/opkg.conf
       for f in /etc/opkg/distfeeds.conf /etc/opkg/customfeeds.conf; do
         [ -f "$f" ] || continue
@@ -43,7 +43,7 @@ for group in "$groups"/*; do
       cat /etc/openwrt_release
       uname -m | grep -x aarch64
       grep -F "24.10.7" /etc/openwrt_release
-      printf "arch aarch64_cortex-a53 200\n" >/etc/opkg/mana-lab.conf
+      printf "arch all 1\narch noarch 1\narch aarch64_generic 100\narch aarch64_cortex-a53 200\n" >/etc/opkg/mana-lab.conf
       opkg print-architecture
       set -- /packages/*.ipk
       test -f "$1"
