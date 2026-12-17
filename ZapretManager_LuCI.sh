@@ -3,6 +3,7 @@ read -r _ _ ZM_NEW_VER <<'ZM_VERSION_EOF'
 # Version: 5.118
 ZM_VERSION_EOF
 set -e
+# Modified by shuvarinov-stack for MANA: branding and repository URLs.
 
 ZM_INST_MODE="${1:-}"
 GREEN="\033[1;32m"; CYAN="\033[1;36m"; YELLOW="\033[1;33m"; MAGENTA="\033[1;35m"; NC="\033[0m"
@@ -45,7 +46,7 @@ _zmi_pkg() {
 	return 1
 }
 clear 2>/dev/null || true
-echo -e "${MAGENTA}Zapret Manager для LuCI и Web $ZM_NEW_VER — установка${NC}\n"
+echo -e "${MAGENTA}MANA для LuCI и Web $ZM_NEW_VER — установка${NC}\n"
 _zmi_say "Проверяем, что панель сейчас ничем не занята"
 
 for _zm_pid in /tmp/zapret-manager-luci/*.pid; do
@@ -235,7 +236,7 @@ fi
 
 CONF="/etc/config/zapret"
 ZM_VERSION="@ZM_VERSION@"
-ZM_SCRIPT_URL="https://raw.githubusercontent.com/StressOzz/Zapret-Manager/refs/heads/main/ZapretManager_LuCI.sh"
+ZM_SCRIPT_URL="https://raw.githubusercontent.com/shuvarinov-stack/MANA/refs/heads/main/ZapretManager_LuCI.sh"
 ZM_STATS_URL="http://89.191.225.101:8787"
 ZM_STATS_IDF="/etc/zapret-manager.id"
 ZM_STATS_MARK="/etc/zm.counter"
@@ -243,14 +244,14 @@ ZM_TERMS_FILE="/etc/zapret-manager.terms"
 ZM_TERMS_VER=2
 GH_RAW="https://raw.githubusercontent.com"
 GH_MAIN="https://github.com"
-MT_URL_ITDOG="${GH_RAW}/StressOzz/Zapret-Manager/refs/heads/main/files/MagiTrickle/configAD.yaml"
-MT_URL_IH1="${GH_RAW}/StressOzz/Zapret-Manager/refs/heads/main/files/MagiTrickle/config.yaml"
-MT_URL_IH2="${GH_RAW}/StressOzz/Zapret-Manager/refs/heads/main/files/MagiTrickle/configOLD.yaml"
-EXCLUDE_URL="${GH_RAW}/StressOzz/Zapret-Manager/refs/heads/main/zapret-hosts-user-exclude.txt"
-FLOWSEAL_ZIP="${GH_MAIN}/StressOzz/Zapret-Manager/raw/refs/heads/main/files/Flowseal_str.zip"
-FLOWSEAL_ZIP_ALT="${GH_RAW}/StressOzz/Zapret-Manager/refs/heads/main/files/Flowseal_str.zip"
+MT_URL_ITDOG="${GH_RAW}/shuvarinov-stack/MANA/refs/heads/main/files/MagiTrickle/configAD.yaml"
+MT_URL_IH1="${GH_RAW}/shuvarinov-stack/MANA/refs/heads/main/files/MagiTrickle/config.yaml"
+MT_URL_IH2="${GH_RAW}/shuvarinov-stack/MANA/refs/heads/main/files/MagiTrickle/configOLD.yaml"
+EXCLUDE_URL="${GH_RAW}/shuvarinov-stack/MANA/refs/heads/main/zapret-hosts-user-exclude.txt"
+FLOWSEAL_ZIP="${GH_MAIN}/shuvarinov-stack/MANA/raw/refs/heads/main/files/Flowseal_str.zip"
+FLOWSEAL_ZIP_ALT="${GH_RAW}/shuvarinov-stack/MANA/refs/heads/main/files/Flowseal_str.zip"
 FLOWSEAL_FAKE_RAW="${GH_MAIN}/Flowseal/zapret-discord-youtube/raw/refs/heads/main/bin"
-STR_URL="${GH_RAW}/StressOzz/Zapret-Manager/refs/heads/main/files/StrYoutube"
+STR_URL="${GH_RAW}/shuvarinov-stack/MANA/refs/heads/main/files/StrYoutube"
 ZAPRET_VER="72.20260307"
 JOBS_DIR="/tmp/zapret-manager-luci"
 ZM_STATE_DIR="/opt/zapret-manager-luci/state"
@@ -2867,7 +2868,7 @@ _z2_upd_avail() {
 }
 
 ZM_STR_DIR="$ZM_STATE_DIR/str"
-ZM_STR_URL="${GH_RAW}/StressOzz/Zapret-Manager/refs/heads/main/files"
+ZM_STR_URL="${GH_RAW}/shuvarinov-stack/MANA/refs/heads/main/files"
 ZM_STR_NAMES="StrV StrDiscord StrGVideo"
 _str_fetch() {
 	local n="$1" f t
@@ -3174,7 +3175,7 @@ tls_clienthello_sochi_park.bin tls_clienthello_steam_chat_com.bin tls_clienthell
 tls_clienthello_teamspeak_com.bin tls_clienthello_www_sferum_ru.bin tls_clienthello_www_google_com_2.bin"
 
 ZAPRET_FAKE_RAW="${GH_MAIN}/bol-van/zapret/raw/refs/heads/master/files/fake"
-ZM_FAKE_RAW="${GH_MAIN}/StressOzz/Zapret-Manager/raw/refs/heads/main/files"
+ZM_FAKE_RAW="${GH_MAIN}/shuvarinov-stack/MANA/raw/refs/heads/main/files"
 FAKE_FAIL="$JOBS_DIR/fake_fail"
 _fake_missing() {
 	local f d=/opt/zapret/files/fake
@@ -5428,7 +5429,7 @@ zm_update_status() {
 
 ZM_CL_FILE="/opt/zapret-manager-luci/CHANGELOG.md"
 ZM_CL_PENDING="$ZM_STATE_DIR/cl.pending"
-ZM_CL_URLS="${GH_RAW}/StressOzz/Zapret-Manager/refs/heads/main/CHANGELOG.md https://cdn.jsdelivr.net/gh/StressOzz/Zapret-Manager@main/CHANGELOG.md"
+ZM_CL_URLS="${GH_RAW}/shuvarinov-stack/MANA/refs/heads/main/CHANGELOG.md https://cdn.jsdelivr.net/gh/shuvarinov-stack/MANA@main/CHANGELOG.md"
 
 _zm_cl_get() {
 	local out="$1" u
@@ -22432,9 +22433,9 @@ _z2_core_install() {
 	else
 		echo "   ! стратегию скачать не удалось — осталась та, что положил пакет"
 	fi
-	_z2_fetch_missing /opt/zapret2/ipset/zapret_hosts_discord.txt "${GH_RAW}/StressOzz/Zapret-Manager/refs/heads/main/files/Zapret2/zapret_hosts_discord.txt" || true
+	_z2_fetch_missing /opt/zapret2/ipset/zapret_hosts_discord.txt "${GH_RAW}/shuvarinov-stack/MANA/refs/heads/main/files/Zapret2/zapret_hosts_discord.txt" || true
 	_z2_exclude_refresh || true
-	_z2_fetch_missing /opt/zapret2/init.d/openwrt/custom.d/50-discord_media.sh "${GH_RAW}/StressOzz/Zapret-Manager/refs/heads/main/files/Zapret2/50-discord_media.sh" || true
+	_z2_fetch_missing /opt/zapret2/init.d/openwrt/custom.d/50-discord_media.sh "${GH_RAW}/shuvarinov-stack/MANA/refs/heads/main/files/Zapret2/50-discord_media.sh" || true
 
 	if [ "$boot" = 0 ]; then
 		_z2_svc disable >/dev/null 2>&1
@@ -22516,7 +22517,7 @@ do_remove_zapret2() {
 }
 
 Z2_CONF=/etc/config/zapret2
-Z2_DEF_URL="https://raw.githubusercontent.com/StressOzz/Zapret-Manager/refs/heads/main/files/Zapret2/zapret2"
+Z2_DEF_URL="https://raw.githubusercontent.com/shuvarinov-stack/MANA/refs/heads/main/files/Zapret2/zapret2"
 
 # Zapret Manager: /opt/zapret2/init.d/openwrt/custom.d/50-wssize.sh is described in
 # mod/fs2.sh, which is NOT loaded on the zapret.mod paths (config restore / upload).
@@ -22910,7 +22911,7 @@ _z2_blob_url() {
 		Flowseal) echo "https://github.com/Flowseal/zapret-discord-youtube/raw/refs/heads/main/bin" ;;
 		zapret) echo "https://github.com/bol-van/zapret/raw/refs/heads/master/files/fake" ;;
 		zapret2) echo "https://github.com/bol-van/zapret2/raw/refs/heads/master/files/fake" ;;
-		ZM) echo "https://github.com/StressOzz/Zapret-Manager/raw/refs/heads/main/files" ;;
+		ZM) echo "https://github.com/shuvarinov-stack/MANA/raw/refs/heads/main/files" ;;
 	esac
 }
 
@@ -25265,7 +25266,7 @@ FS2_SNAP="$FS2_DIR/z2.snapshot"
 FS2_TAB="$(printf '\t')"
 FS2_FAKE="${FS2_FAKE:-/opt/zapret2/files/fake}"
 FS2_IPSET="${FS2_IPSET:-/opt/zapret2/ipset}"
-FS2_DEF_URL="https://raw.githubusercontent.com/StressOzz/Zapret-Manager/refs/heads/main/files/Zapret2/zapret2"
+FS2_DEF_URL="https://raw.githubusercontent.com/shuvarinov-stack/MANA/refs/heads/main/files/Zapret2/zapret2"
 FS2_ALISTS="https://raw.githubusercontent.com/Flowseal/zapret-discord-youtube/main/lists"
 FS2_REPO="Flowseal/zapret-discord-youtube"
 FS2_BRANCH="main"
@@ -27943,7 +27944,7 @@ _test_prepare_urls() {
 		"forum.ru-board.com|https://forum.ru-board.com" \
 		"play.google.com|https://play.google.com" \
 		"downloads.openwrt.org|https://downloads.openwrt.org" \
-		"githubusercontent.com|https://raw.githubusercontent.com/StressOzz/Zapret-Manager/refs/heads/main/Zapret-Manager.sh" \
+		"githubusercontent.com|https://raw.githubusercontent.com/shuvarinov-stack/MANA/refs/heads/main/Zapret-Manager.sh" \
 		>> "$out"
 	curl -fsSL --connect-timeout 8 --max-time 15 "$TEST_DOMAINS_JSON" 2>/dev/null \
 		| sed -n 's/.*"id":[[:space:]]*"\([^"]*\)".*"host":[[:space:]]*"\([^"]*\)".*/\1|\2/p' >> "$out"
@@ -49619,7 +49620,7 @@ chmod 0755 /usr/share/luci/menu.d
 cat > '/usr/share/luci/menu.d/luci-app-zapret-manager.json' << 'ZM_INSTALLER_EOF'
 {
 	"admin/services/zapret-manager": {
-		"title": "Zapret Manager",
+		"title": "MANA",
 		"order": 60,
 		"action": {
 			"type": "alias",
@@ -50220,7 +50221,7 @@ function flagFont() {
 	document.head.appendChild(s);
 }
 
-var CL_HISTORY = 'https://github.com/StressOzz/Zapret-Manager/blob/main/CHANGELOG.md';
+var CL_HISTORY = 'https://github.com/shuvarinov-stack/MANA/blob/main/CHANGELOG.md';
 var CL_KINDS = { '➕': [ 'new', 'Новое' ], '⚡': [ 'imp', 'Улучшено' ], '🐞': [ 'fix', 'Исправлено' ], '🗑': [ 'del', 'Убрано' ] };
 function clParse(text) {
 	var secs = [], cur = null;
@@ -53360,8 +53361,8 @@ return view.extend({
 		wrap.appendChild(updateLog);
 		if (!document.body.classList.contains('zmw-body')) wrap.appendChild(zm.alertBanners(healthData, function() { location.reload(); }));
 		if (!document.body.classList.contains('zmw-body')) wrap.appendChild(E('div', { 'class': 'zm-header' }, [
-			E('h2', {}, 'Zapret Manager для LuCI и Web'),
-			E('span', { 'class': 'zm-header-by' }, 'by StressOzz · v' + (zmUpdate.current || '?')),
+			E('h2', {}, 'MANA для LuCI и Web'),
+			E('span', { 'class': 'zm-header-by' }, 'на базе Zapret Manager от StressOzz · v' + (zmUpdate.current || '?')),
 			E('div', { 'class': 'zm-header-links' }, [
 				E('a', { 'href': 'http://stresskvn.lol/', 'target': '_blank', 'rel': 'noreferrer' }, 'StressKVN — обход белых списков!'),
 				E('a', { 'href': 'https://t.me/stressozz_manager', 'target': '_blank', 'rel': 'noreferrer' }, 'Сообщество Telegram'),
@@ -79448,7 +79449,7 @@ function fetchSrc(name) {
 }
 
 var SRC_PATCHES = [
-	[ /E\('h2', \{\}, 'Zapret Manager для LuCI и Web'\)/g, "E('h2', {}, 'Zapret Manager')" ],
+	[ /E\('h2', \{\}, 'MANA для LuCI и Web'\)/g, "E('h2', {}, 'Zapret Manager')" ],
 	[ /выведены из LuCI/g, 'выведены из панели' ],
 	[ /(var tabBar = E\('div', \{ 'class': 'zm-actions)'/g, "$1 zmw-tabs'" ]
 ];
@@ -82514,14 +82515,14 @@ function buildShell() {
 		E('span', { 'class': 'zmw-device-model' }, [ 'Роутер' ]),
 		E('span', { 'class': 'zmw-device-sub' }, [ '' ])
 	]);
-	verEl = E('div', { 'class': 'zmw-brand-sub' }, [ 'by StressOzz' + (verNow() ? ' · v' + verNow() : '') ]);
+	verEl = E('div', { 'class': 'zmw-brand-sub' }, [ 'на базе Zapret Manager от StressOzz' + (verNow() ? ' · v' + verNow() : '') ]);
 	updateEl = E('a', { 'class': 'zmw-update', 'href': '#/dashboard', 'hidden': '' }, [ 'Доступно обновление' ]);
 	memEl = E('div', { 'class': 'zmw-mem' });
 
 	var side = E('aside', { 'class': 'zmw-side', 'id': 'zmw-side' }, [
 		E('div', { 'class': 'zmw-brand' }, [
 			logo(),
-			E('div', { 'class': 'zmw-brand-text' }, [ E('div', { 'class': 'zmw-brand-name' }, [ 'Zapret ', E('b', {}, [ 'Manager' ]) ]), verEl ]),
+			E('div', { 'class': 'zmw-brand-text' }, [ E('div', { 'class': 'zmw-brand-name' }, [ E('b', {}, [ 'MANA' ]) ]), verEl ]),
 			E('button', { 'class': 'zmw-icon-btn zmw-drawer-close', 'type': 'button', 'aria-label': 'Закрыть меню', 'click': closeDrawer }, [ icon('close') ])
 		]),
 		updateEl,
@@ -82781,7 +82782,7 @@ function loadShellInfo() {
 function applyUpd(u) {
 	if (!u || u.error || !shell || !updateEl) return;
 	if (u.current) {
-		verEl.textContent = 'by StressOzz · v' + u.current;
+		verEl.textContent = 'на базе Zapret Manager от StressOzz · v' + u.current;
 		try { window.localStorage.setItem('zmw.ver', String(u.current)); } catch (e) {}
 	}
 	var on = !!(u.latest && u.current && u.latest !== u.current && u.newer !== false);
@@ -82841,7 +82842,7 @@ function route(force) {
 	subEl.textContent = r.sub || '';
 	subEl.title = r.sub || '';
 	subEl.hidden = !r.sub;
-	document.title = r.title + ' · Zapret Manager';
+	document.title = r.title + ' · MANA';
 
 	poll._reset();
 	ui.hideModal();
@@ -82949,8 +82950,8 @@ function showLogin(note, noteKind) {
 		logo('zmw-logo-lg'),
 		E('div', { 'class': 'zmw-mx-title' }, [ 'ZAPRET_MANAGER' ]),
 		E('p', { 'class': 'zmw-mx-sub' }, [ 'wake up, ' + (sget(K_USER) || 'root') + '… · ' + location.hostname + (verNow() ? ' · v' + verNow() : '') ]),
-		E('h1', { 'class': 'zmw-brand-name' }, [ 'Zapret ', E('b', {}, [ 'Manager' ]) ]),
-		E('div', { 'class': 'zmw-brand-sub zmw-login-ver' }, [ 'by StressOzz' + (verNow() ? ' · v' + verNow() : '') ]),
+		E('h1', { 'class': 'zmw-brand-name' }, [ E('b', {}, [ 'MANA' ]) ]),
+		E('div', { 'class': 'zmw-brand-sub zmw-login-ver' }, [ 'на базе Zapret Manager от StressOzz' + (verNow() ? ' · v' + verNow() : '') ]),
 		E('p', { 'class': 'zmw-login-sub' }, [ 'Панель управления роутером ', E('b', {}, [ location.hostname ]) ]),
 		E('label', { 'class': 'zmw-field' }, [ E('span', { 'class': 'zmw-field-label' }, [ 'Пользователь' ]), E('div', { 'class': 'zmw-input' }, [ icon('user'), user ]) ]),
 		E('label', { 'class': 'zmw-field' }, [ E('span', { 'class': 'zmw-field-label' }, [ 'Пароль' ]), E('div', { 'class': 'zmw-input' }, [ icon('lock'), pass, eye ]) ]),
@@ -86302,7 +86303,7 @@ cat > '/www/zm-webui.html' << 'ZM_INSTALLER_EOF'
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f3f5fa">
 <meta name="robots" content="noindex, nofollow">
-<title>Zapret Manager</title>
+<title>MANA</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%201250%201250%27%3E%3Cdefs%3E%3ClinearGradient%20id=%27z%27%20x1=%270%27%20y1=%270%27%20x2=%270%27%20y2=%271%27%3E%3Cstop%20offset=%270%27%20stop-color=%27%2300b6ff%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27%230090ff%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%20fill=%27url%28%23z%29%27%20stroke=%27%230a0a0a%27%20stroke-width=%2722%27%20stroke-linejoin=%27miter%27%3E%3Cpolygon%20points=%27455,170%201072,118%201215,25%20688,615%2025,1235%20735,338%20262,383%27/%3E%3Cpolygon%20points=%271025,462%20722,860%201215,800%201005,1022%20315,1095%27/%3E%3C/g%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%201250%201250%27%3E%3Cdefs%3E%3ClinearGradient%20id=%27z%27%20x1=%270%27%20y1=%270%27%20x2=%270%27%20y2=%271%27%3E%3Cstop%20offset=%270%27%20stop-color=%27%2300b6ff%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27%230090ff%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%20fill=%27url%28%23z%29%27%20stroke=%27%230a0a0a%27%20stroke-width=%2722%27%20stroke-linejoin=%27miter%27%3E%3Cpolygon%20points=%27455,170%201072,118%201215,25%20688,615%2025,1235%20735,338%20262,383%27/%3E%3Cpolygon%20points=%271025,462%20722,860%201215,800%201005,1022%20315,1095%27/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="/zm/app.css?v=__ZMW_BUILD__">
@@ -86507,7 +86508,7 @@ ZMW_IP="$(/opt/zapret-manager-luci/backend.sh lan_ip 2>/dev/null || true)"
 for _zm_c in "zms Zapret-Manager.sh" "zmw ZapretManager_LuCI.sh"; do
 	cat > "/usr/bin/${_zm_c%% *}" <<ZM_GET_EOF
 #!/bin/sh
-u="https://raw.githubusercontent.com/StressOzz/Zapret-Manager/main/${_zm_c#* }"
+u="https://raw.githubusercontent.com/shuvarinov-stack/MANA/main/${_zm_c#* }"
 ZM_GET_EOF
 	cat >> "/usr/bin/${_zm_c%% *}" <<'ZM_GET_EOF'
 t="/tmp/zm-get.$$.sh"
@@ -86607,13 +86608,13 @@ if [ "$ZM_INST_MODE" = pc ]; then
 	echo -e "${CYAN}Страницы панели открывает программа на компьютере. После перезагрузки роутера просто запустите её снова.${NC}\n"
 	exit 0
 fi
-echo -e "\n${GREEN}Готово: Zapret Manager для LuCI и Web $ZM_NEW_VER установлен${NC}\n"
+echo -e "\n${GREEN}Готово: MANA для LuCI и Web $ZM_NEW_VER установлен${NC}\n"
 if [ "$_zmi_uim" = tmp ]; then
 	echo -e "${YELLOW}Панель стоит в оперативной памяти: после перезагрузки роутера её не будет.${NC}"
 	echo -e "${YELLOW}Zapret, Steer и остальное продолжат работать, настройки панели сохранены. Вернуть панель: sh <этот файл> ram${NC}\n"
 elif [ "$_zmi_uim" = light ]; then
 	echo -e "${CYAN}Страницы панели работают из оперативной памяти, на флеше — их сжатый архив. Вернуть на флеш: sh <этот файл> flash${NC}\n"
 fi
-echo -e "${CYAN}LuCI:   ${NC}Службы → Zapret Manager"
+echo -e "${CYAN}LuCI:   ${NC}Службы → MANA"
 [ "$ZMW_OK" = 1 ] && echo -e "${CYAN}Web UI: ${NC}http://${ZMW_IP}:${ZMW_PORT:-7788}"
 echo
