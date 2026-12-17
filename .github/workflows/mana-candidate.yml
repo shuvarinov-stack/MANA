@@ -1,0 +1,21 @@
+name: MANA release candidate
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  candidate:
+    if: github.repository == 'shuvarinov-stack/MANA' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 tools/verify_mana.py
+      - name: Package reviewed scripts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          sha256sum ZapretManager_LuCI.sh Zapret-Manager.sh ZapretManager_Select.sh > SHA256SUMS
+          gh release create mana-5.118-rc1 --target "$GITHUB_SHA" --prerelease --title "MANA 5.118 RC1" --notes "Тестовый выпуск на основе Zapret Manager от StressOzz. Проверен синтаксис. Установка на GL-MT3000 пока не подтверждена. Требуется интернет для компонентов. См. LICENSE и NOTICE." ZapretManager_LuCI.sh Zapret-Manager.sh ZapretManager_Select.sh SHA256SUMS LICENSE NOTICE
