@@ -14,7 +14,7 @@ permissions:
 jobs:
   lab:
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -36,7 +36,7 @@ jobs:
         run: python3 tools/inspect_components.py --cache "$RUNNER_TEMP/mana-components" --report "$RUNNER_TEMP/metadata.json"
       - name: Prepare eligible IPK groups
         run: python3 tools/prepare_lab_packages.py --cache "$RUNNER_TEMP/mana-components" --report "$RUNNER_TEMP/metadata.json" --out "$RUNNER_TEMP/mana-groups"
-      - name: Offline dependency preflight and isolated installation
+      - name: Resolve official dependencies and install in offline containers
         id: install
         continue-on-error: true
         run: bash tools/run_component_lab.sh "$RUNNER_TEMP/mana-groups" mana-component-lab:24.10.7

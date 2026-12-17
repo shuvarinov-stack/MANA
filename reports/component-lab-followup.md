@@ -1,0 +1,10 @@
+# Component lab follow-up — 17 December 2026
+
+Evidence:
+- [Metadata](https://github.com/shuvarinov-stack/MANA/actions/runs/50059868707): 8 of 9 assets pass static format/architecture checks. The remaining Zapret v72 archive contains ./opt/zapret/files/huawei/E8372/unfuck_nfqueue.ko (ELF32 ARM, machine 40); its user-space programs ip2net, mdig and nfqws are AArch64. The original ZIP stays quarantined; no binary was removed, replaced or marked compatible. Zapret2 passes static architecture inspection, not kernel ABI validation.
+- [Install lab](https://github.com/shuvarinov-stack/MANA/actions/runs/50059869214): all four eligible IPK groups failed before dependency resolution because /var/lock/opkg.lock could not be created. No package was installed.
+- [ARM64 panel](https://github.com/shuvarinov-stack/MANA/actions/runs/50059868860) and [x86-64 panel](https://github.com/shuvarinov-stack/MANA/actions/runs/50059868795) upgrade tests passed.
+
+Declared dependencies include MagiTrickle's iptables-nft and kmod-ipt-*; Zapret2's libnetfilter-queue1, libnfnetlink0, luajit, kmod-nft-queue, nftables, curl, ncat and luci-base; NetShift's sing-box, curl, jq, kmod-nft-tproxy, coreutils-base64, bind-dig and luci-base. ByeDPI declares none. Transitive dependencies and versions must be solved by opkg rather than guessed.
+
+Changes: create /var/lock and /var/opkg-lists before using opkg; use separate disposable ARM64 resolver containers to download dependencies only with signature checking required and official HTTPS OpenWrt 24.10.7 feeds. A fresh container with network disabled attempts installation with local cached IPKs; no force flags or kernel module loading. Hashes of cached dependencies are logged, not yet a persistent lock or mirror. If signature checks, package resolution or offline installation fail, the lab remains failed. Generic armsr rootfs is not the MT3000 mediatek/filogic kernel; no device-level compatibility is claimed. The overall metadata gate still blocks stable release while the original Zapret archive is quarantined. No public package mirror or release is published. Main and router unchanged.
