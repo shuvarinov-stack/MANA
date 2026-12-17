@@ -31,11 +31,17 @@ cd sdk
 cp "$root/components/openwrt-24.10.7-filogic-feeds.conf" feeds.conf
 printf 'src-link mana %s\n' "$work/recipes" >> feeds.conf
 ./scripts/feeds update -a
+test "$(git -C feeds/base rev-parse HEAD)" = b40dfac0a31695596f7c1f5f1519302ca8237f6e
+./scripts/feeds install -p base libnfnetlink libmnl zlib libcap
 ./scripts/feeds install -f -p mana zapret luci-app-zapret
+test -f package/feeds/base/libnfnetlink/Makefile
 printf '%s\n' 'CONFIG_PACKAGE_zapret=m' 'CONFIG_PACKAGE_luci-app-zapret=m' > .config
 make defconfig
 grep -Fx 'CONFIG_PACKAGE_zapret=m' .config
 grep -Fx 'CONFIG_PACKAGE_luci-app-zapret=m' .config
+# Fail early if the required target development library is absent.
+make -j1 package/feeds/base/libnfnetlink/compile V=s
+find staging_dir/target-aarch64_cortex-a53_musl/usr/lib/pkgconfig -name libnfnetlink.pc | grep -q libnfnetlink.pc
 make -j2 package/feeds/mana/zapret/compile V=s
 make -j2 package/feeds/mana/luci-app-zapret/compile V=s
 find bin -type f \( -name 'zapret_72.20260307-*_aarch64_cortex-a53.ipk' -o -name 'luci-app-zapret_72.20260307-*_all.ipk' \) -print0 > "$work/outputs"
