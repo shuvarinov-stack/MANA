@@ -29,14 +29,15 @@ jobs:
             command -v opkg
             for pass in 1 2; do
               echo "Offline installation $pass"
-              sh /installer.sh </dev/null
+              MANA_OFFLINE=1 sh /installer.sh </dev/null
+              for n in StrV StrDiscord StrGVideo; do test -s /opt/zapret-manager-luci/state/str/$n; done
               test -s /www/zm/app.js
               test -s /www/zm-webui.html
               test -x /opt/zapret-manager-luci/backend.sh
               grep -F "shuvarinov-stack/MANA/" /usr/bin/zmw
               grep -F "shuvarinov-stack/MANA/" /usr/bin/zms
               grep -F "<title>MANA</title>" /www/zm-webui.html
-              grep -F "MANA для LuCI" /www/luci-static/resources/view/zapret-manager/*.js | cut -c1-125
+              grep -qF "MANA для LuCI" /www/luci-static/resources/view/zapret-manager/*.js
               for f in /opt/zapret-manager-luci/backend.sh /opt/zapret-manager-luci/mod/*.sh; do sh -n "$f"; done
             done
             echo "MANA offline panel install and reinstall passed"
