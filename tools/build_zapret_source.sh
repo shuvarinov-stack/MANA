@@ -2,6 +2,9 @@
 # Build only on a disposable CI runner. Does not install packages or publish assets.
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
+out=$(realpath -m "${1:?absolute output directory required}")
+[ ! -e "$out" ]
+mkdir -p "$out"
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 sdkfile=openwrt-sdk-24.10.7-mediatek-filogic_gcc-13.3.0_musl.Linux-x86_64.tar.zst
@@ -35,5 +38,11 @@ grep -Fx 'CONFIG_PACKAGE_zapret=m' .config
 grep -Fx 'CONFIG_PACKAGE_luci-app-zapret=m' .config
 make -j2 package/feeds/mana/zapret/compile V=s
 make -j2 package/feeds/mana/luci-app-zapret/compile V=s
-find bin/packages -type f \( -name 'zapret_72.20260307-*_aarch64_cortex-a53.ipk' -o -name 'luci-app-zapret_72.20260307-*_all.ipk' \) -print0 > "$work/outputs"
+find bin -type f \( -name 'zapret_72.20260307-*_aarch64_cortex-a53.ipk' -o -name 'luci-app-zapret_72.20260307-*_all.ipk' \) -print0 > "$work/outputs"
 python3 "$root/tools/verify_zapret_source_build.py" "$work/outputs"
+
+# Keep only inspected packages in the same CI job, outside the temporary SDK.
+while IFS= read -r -d '' package; do
+  cp -- "$package" "$out/"
+done < "$work/outputs"
+(cd "$out"; sha256sum -- *.ipk > SHA256SUMS; sha256sum -c SHA256SUMS)

@@ -15,7 +15,7 @@ permissions:
 jobs:
   source:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -23,6 +23,30 @@ jobs:
       - name: Install SDK build tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential clang flex bison g++ gawk gcc-multilib gettext git libncurses-dev libssl-dev python3 python3-setuptools rsync swig unzip zlib1g-dev file wget zstd
+          sudo apt-get install -y build-essential clang flex bison g++ gawk gcc-multilib gettext git libncurses-dev libssl-dev python3 python3-setuptools rsync swig unzip zlib1g-dev file wget zstd qemu-user-static binfmt-support
       - name: Build and inspect MANA Filogic IPKs
-        run: bash tools/build_zapret_source.sh
+        run: bash tools/build_zapret_source.sh "$RUNNER_TEMP/mana-source-ipk"
+      - name: Prepare disposable ARM64 OpenWrt test image
+        run: |
+          set -eu
+          sudo update-binfmts --enable qemu-aarch64
+          grep -q '^flags:.*F' /proc/sys/fs/binfmt_misc/qemu-aarch64
+          base=https://downloads.openwrt.org/releases/24.10.7/targets/armsr/armv8
+          file=openwrt-24.10.7-armsr-armv8-rootfs.tar.gz
+          curl -fsSL "$base/sha256sums" -o "$RUNNER_TEMP/rootfs-sums"
+          curl -fsSL "$base/$file" -o "$RUNNER_TEMP/$file"
+          (cd "$RUNNER_TEMP"; grep -F "$file" rootfs-sums | sha256sum -c -)
+          docker import --platform linux/arm64 "$RUNNER_TEMP/$file" mana-source-lab:24.10.7
+          docker run --rm --network none --cap-drop ALL --security-opt=no-new-privileges mana-source-lab:24.10.7 /bin/sh -ec 'uname -m | grep -x aarch64; grep -F 24.10.7 /etc/openwrt_release'
+      - name: Install only newly source-built IPKs with verified official dependencies
+        run: |
+          set -eu
+          (cd "$RUNNER_TEMP/mana-source-ipk"; sha256sum -c SHA256SUMS)
+          mkdir -p "$RUNNER_TEMP/mana-source-groups/zapret-r2"
+          cp "$RUNNER_TEMP/mana-source-ipk/"*.ipk "$RUNNER_TEMP/mana-source-groups/zapret-r2/"
+          bash tools/run_component_lab.sh "$RUNNER_TEMP/mana-source-groups" mana-source-lab:24.10.7
+      - name: Check fresh package revision after isolated installation
+        run: echo "Source-built IPK installation gate passed; not a hardware or service test"
+      - name: Discard unpublished packages
+        if: always()
+        run: rm -rf -- "$RUNNER_TEMP/mana-source-ipk" "$RUNNER_TEMP/mana-source-groups"
