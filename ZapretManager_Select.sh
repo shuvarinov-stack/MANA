@@ -1,6 +1,7 @@
 #!/bin/sh
+# Modified for MANA: local configuration and repository links.
 GREEN="\033[1;32m"; CYAN="\033[1;36m"; YELLOW="\033[1;33m"; MAGENTA="\033[1;35m"; NC="\033[0m"; DGRAY="\033[38;5;244m"
-ZMS_URL="https://raw.githubusercontent.com/StressOzz/Zapret-Manager/refs/heads/main/ZapretManager_LuCI.sh"
+ZMS_URL="https://raw.githubusercontent.com/shuvarinov-stack/MANA/refs/heads/main/ZapretManager_LuCI.sh"
 ZMS_MIRRORS="gh-proxy.org ghfast.top gh.llkk.cc ghproxy.net"
 ZMS_SRC="/tmp/zm-select-full.sh"
 ZMS_STATE="/opt/zapret-manager-luci/state"
@@ -96,7 +97,7 @@ bar() {
 draw() {
 	local id t g d k i=0 grp="" lk mark col tcol sel=0 selkb=0
 	clear 2>/dev/null || printf '\033[2J\033[H'
-	echo -e "${MAGENTA}Zapret Manager $VER — установка с выбором страниц${NC}"
+	echo -e "${MAGENTA}MANA $VER — установка с выбором страниц${NC}"
 	echo -e "${DGRAY}Ядро ставится всегда: Дашборд, Система, резервные копии, фоновые проверки,"
 	echo -e "Web UI и вся логика панели. Ниже — страницы бокового меню.${NC}"
 	for id in $IDS; do
@@ -189,7 +190,7 @@ mdraw() {
 	local m mark col tcol t d1 d2 fl ram w
 	calc
 	clear 2>/dev/null || printf '\033[2J\033[H'
-	echo -e "${MAGENTA}Zapret Manager $VER — где держать панель${NC}"
+	echo -e "${MAGENTA}MANA $VER — где держать панель${NC}"
 	echo
 	echo -e "  ${DGRAY}Свободно: флеш $(num "${FREE:-0}") КБ · память $(mb "${TFREE:-0}")${NC}"
 	[ -n "$CUR_TXT" ] && echo -e "  ${DGRAY}Сейчас: $CUR_TXT${NC}"
@@ -260,7 +261,7 @@ case "${1:-}" in
 	*) die "Не понял «$1». Можно: flash — на флеш, light — в память с архивом на флеше, ram — в память до перезагрузки" ;;
 esac
 clear 2>/dev/null || true
-echo -e "${MAGENTA}Zapret Manager — установка с выбором страниц${NC}\n"
+echo -e "${MAGENTA}MANA — установка с выбором страниц${NC}\n"
 say "Скачиваем полный установщик панели"
 if get "$ZMS_URL"; then ok "Скачан напрямую с GitHub"
 else
