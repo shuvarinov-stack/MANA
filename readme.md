@@ -1,6 +1,10 @@
-# MANA · OpenWrt · 5.118 RC1
+# MANA · OpenWrt · 5.118 RC2
 
 Тестовая версия на основе Zapret Manager от StressOzz. [Изменения](https://github.com/shuvarinov-stack/MANA/commits/main/) · [Выпуски](https://github.com/shuvarinov-stack/MANA/releases) · [Панель готовности](MANA-live.html) (скачайте HTML и откройте в браузере).
+
+**Режим без сети** предназначен для установки файлов панели из уже скачанного скрипта. На роутере с OpenWrt, LuCI, uci и opkg после проверки SHA256SUMS используйте `MANA_OFFLINE=1 sh ./ZapretManager_LuCI.sh`. Встроены StrV, StrDiscord и StrGVideo. В этом режиме пакеты не устанавливаются и список изменений не загружается. Для Web UI требуются uhttpd и uhttpd-mod-ubus. Для загрузки дополнительных компонентов нужны сеть, curl и unzip. Проверьте, что интерфейс управления доступен только из доверенной сети. Не устанавливайте поверх своей системы без резервной копии. Версия панели внутри остаётся 5.118, поэтому автоматическая замена исходной 5.118 по номеру не произойдёт.
+
+[Проверка установки в контейнере](https://github.com/shuvarinov-stack/MANA/actions/workflows/mana-offline.yml) · [Архив оригинала](reports/archive.md) · [Проверка после установки на MT3000](tools/check-mt3000.sh)
 
 Перед установкой сделайте резервную копию OpenWrt и задайте пароль root. На GL-MT3000 версия пока не проверена. Компоненты сторонних разработчиков скачиваются отдельно. Скрытый режим 999 требует локального профиля /etc/mana/zapret-999. Исходный проект и лицензии указаны в [NOTICE](NOTICE) и [LICENSE](LICENSE).
 
@@ -323,7 +327,7 @@
 
 ### 🟢 Способ 1. Для Windows — просто запустите файл (самый простой)
 
-[Скачайте MANA-Windows.cmd](https://raw.githubusercontent.com/shuvarinov-stack/MANA/main/MANA-Windows.cmd). Для этого файла нужен OpenSSH и роутер по адресу 192.168.10.1. Для другого адреса используйте способ 2. После подтверждения установщик проверит SHA-256 версии RC1 на роутере. Пароль вводится в SSH.
+[Скачайте MANA-Windows.cmd](https://raw.githubusercontent.com/shuvarinov-stack/MANA/main/MANA-Windows.cmd). Для этого файла нужен OpenSSH и роутер по адресу 192.168.10.1. Для другого адреса используйте способ 2. После подтверждения установщик проверит SHA-256 версии RC2 на роутере. Пароль вводится в SSH.
 
 ### ⌨️ Способ 2. Через SSH (Windows, macOS, Linux, телефон)
 
