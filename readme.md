@@ -1,3 +1,13 @@
+# MANA · OpenWrt · 5.118 RC1
+
+Тестовая версия на основе Zapret Manager от StressOzz. [Изменения](https://github.com/shuvarinov-stack/MANA/commits/main/) · [Выпуски](https://github.com/shuvarinov-stack/MANA/releases) · [Панель готовности](MANA-live.html) (скачайте HTML и откройте в браузере).
+
+Перед установкой сделайте резервную копию OpenWrt и задайте пароль root. На GL-MT3000 версия пока не проверена. Компоненты сторонних разработчиков скачиваются отдельно. Скрытый режим 999 требует локального профиля /etc/mana/zapret-999. Исходный проект и лицензии указаны в [NOTICE](NOTICE) и [LICENSE](LICENSE).
+
+Ниже адаптированная документация оригинала. Адрес 192.168.1.1 в примерах замените на адрес своего роутера. Команды SSH устанавливают текущую версию main.
+
+---
+
 <div align="center">
 
 # Zapret Manager
@@ -97,8 +107,8 @@
 
 ### ⚡ Самый короткий путь
 
-1. **Windows:** скачайте и запустите [`ZapretManager_Install.bat`](https://github.com/StressOzz/Zapret-Manager/releases/tag/ZapretManager_LuCI%2BWEB). Другие системы — [одна команда через SSH](#-установка). Мало места на флеше — [установка с выбором](#-установка-на-роутере-с-нехваткой-места).
-2. Откройте в браузере **`http://192.168.1.1:7788`**, войдите с логином и паролем роутера и примите условия использования (один раз).
+1. **Windows:** скачайте и запустите [`MANA-Windows.cmd`](https://raw.githubusercontent.com/shuvarinov-stack/MANA/main/MANA-Windows.cmd). Другие системы — [одна команда через SSH](#-установка). Мало места на флеше — [установка с выбором](#-установка-на-роутере-с-нехваткой-места).
+2. Откройте в браузере **`http://192.168.10.1:7788`**, войдите с логином и паролем роутера и примите условия использования (один раз).
 3. Раздел **Zapret** → **«Установить и настроить»**. Готово.
 
 > [!TIP]
@@ -299,7 +309,7 @@
 
 | Ваш случай | Что запускать |
 |---|---|
-| Обычный роутер, Windows | [Способ 1](#-способ-1-для-windows--просто-запустите-файл-самый-простой) — файл `ZapretManager_Install.bat` |
+| Обычный роутер, Windows | [Способ 1](#-способ-1-для-windows--просто-запустите-файл-самый-простой) — файл `MANA-Windows.cmd` |
 | Обычный роутер, любая система | [Способ 2](#️-способ-2-через-ssh-windows-macos-linux-телефон) — одна команда в SSH |
 | **На флеше меньше ~2–3 МБ** | [Установка на роутере с нехваткой места](#-установка-на-роутере-с-нехваткой-места) — выбор страниц и панель в оперативной памяти |
 | Нужна только консоль, без веб-панели | [Версия для SSH](#полезные-команды-в-ssh) |
@@ -313,28 +323,7 @@
 
 ### 🟢 Способ 1. Для Windows — просто запустите файл (самый простой)
 
-Ничего вводить не нужно — ни команд, ни программ вроде PuTTY.
-
-1. Скачайте **`ZapretManager_Install.bat`** со страницы релиза:
-   👉 **[Скачать установщик для Windows](https://github.com/StressOzz/Zapret-Manager/releases/tag/ZapretManager_LuCI%2BWEB)** (раздел **Assets** внизу страницы).
-2. Компьютер должен быть подключён к роутеру (по Wi-Fi или кабелю).
-3. **Дважды щёлкните** по скачанному файлу.
-4. Установщик **сам найдёт роутер** в сети (или спросит его адрес), подключится к нему, а если на роутере стоит пароль — попросит его ввести (при вводе он не виден — это нормально).
-5. Дальше роутер сам скачает и поставит последнюю версию Zapret Manager — ход установки видно в окне. В конце будет адрес панели — переходите к [Шагу 4](#шаг-4-откройте-панель).
-
-Работает на Windows 10 и 11. Всё в одном файле, после работы установщик сам убирает за собой временные файлы.
-
-> [!WARNING]
-> **Антивирус или Windows может ругаться — это ложная тревога.**
->
-> Внутри `.bat` спрятана маленькая программа для подключения к роутеру (`plink` из известного пакета PuTTY), и установщик её распаковывает и подключается по сети. Антивирусы не любят, когда скрипт так делает, поэтому могут предупредить, даже если вирусов нет. **Вирусов в файле нет**: это обычный текстовый скрипт — его можно открыть Блокнотом и посмотреть, что внутри.
->
-> Что может появиться и что нажать:
-> - **браузер** пишет «файл обычно не скачивают» → **«Сохранить»** / **«Всё равно сохранить»**;
-> - синее окно **«Windows защитила ваш компьютер»** → **«Подробнее»** → **«Выполнить в любом случае»**;
-> - **антивирус** удалил файл → добавьте его в исключения или ненадолго приостановите защиту на время установки.
->
-> Скачивайте установщик **только со страницы релиза в этом репозитории** — не с чужих сайтов и не из пересланных файлов.
+[Скачайте MANA-Windows.cmd](https://raw.githubusercontent.com/shuvarinov-stack/MANA/main/MANA-Windows.cmd). Для этого файла нужен OpenSSH и роутер по адресу 192.168.10.1. Для другого адреса используйте способ 2. После подтверждения установщик проверит SHA-256 версии RC1 на роутере. Пароль вводится в SSH.
 
 ### ⌨️ Способ 2. Через SSH (Windows, macOS, Linux, телефон)
 
@@ -390,7 +379,7 @@ ssh root@192.168.1.1
 Скопируйте эту строку, вставьте в окно SSH (в Windows-терминале — **правой кнопкой мыши** или `Ctrl+V`) и нажмите **Enter**:
 
 ```sh
-sh <(wget -qO - https://raw.githubusercontent.com/StressOzz/Zapret-Manager/main/ZapretManager_LuCI.sh)
+sh <(wget -qO - https://raw.githubusercontent.com/shuvarinov-stack/MANA/main/ZapretManager_LuCI.sh)
 ```
 
 Установщик всё сделает сам и будет писать по-русски, что происходит. Зелёные галочки `✓` — шаг выполнен, жёлтые `!` — предупреждение (обычно не страшно, там написано, что делать).
@@ -401,7 +390,7 @@ sh <(wget -qO - https://raw.githubusercontent.com/StressOzz/Zapret-Manager/main/
 Если команда сразу заканчивается без вывода или пишет ошибку скачивания, у провайдера, скорее всего, не открывается `raw.githubusercontent.com`. Скачайте установщик через зеркало — это тот же файл:
 
 ```sh
-sh <(wget -qO - https://gh-proxy.org/https://raw.githubusercontent.com/StressOzz/Zapret-Manager/main/ZapretManager_LuCI.sh)
+sh <(wget -qO - https://gh-proxy.org/https://raw.githubusercontent.com/shuvarinov-stack/MANA/main/ZapretManager_LuCI.sh)
 ```
 
 Не сработало — замените `gh-proxy.org` на `ghfast.top`, `gh.llkk.cc` или `ghproxy.net`. После установки панель сама переходит на зеркала, когда GitHub не отвечает (**Система → Доступ к GitHub**).
@@ -411,7 +400,7 @@ sh <(wget -qO - https://gh-proxy.org/https://raw.githubusercontent.com/StressOzz
 > [!TIP]
 > **Мало места на флеше?** Вместо этой команды запустите установщик с выбором — он покажет размер каждой страницы и спросит, где держать панель: на флеше или в оперативной памяти. Подробно, по шагам — в разделе [📦 Установка на роутере с нехваткой места](#-установка-на-роутере-с-нехваткой-места).
 > ```sh
-> sh <(wget -qO - https://raw.githubusercontent.com/StressOzz/Zapret-Manager/main/ZapretManager_Select.sh)
+> sh <(wget -qO - https://raw.githubusercontent.com/shuvarinov-stack/MANA/main/ZapretManager_Select.sh)
 > ```
 
 *Зачем вообще SSH:* установщику нужно записать файлы в систему роутера и настроить службы — через браузер это сделать нельзя. Нужно это только один раз: обновления потом ставятся кнопкой в панели.
@@ -501,7 +490,7 @@ df -h /overlay /tmp
 **2. Вставьте команду и нажмите Enter:**
 
 ```sh
-sh <(wget -qO - https://raw.githubusercontent.com/StressOzz/Zapret-Manager/main/ZapretManager_Select.sh)
+sh <(wget -qO - https://raw.githubusercontent.com/shuvarinov-stack/MANA/main/ZapretManager_Select.sh)
 ```
 
 Установщик скачает полную версию панели (не ответил GitHub — сам попробует зеркала), проверит, что файл скачался целиком, и посчитает размер каждой страницы. **На роутере пока ничего не меняется** — до самого конца можно нажать `q` и выйти.
@@ -583,10 +572,10 @@ sh <(wget -qO - https://raw.githubusercontent.com/StressOzz/Zapret-Manager/main/
 
 ```sh
 # обычный установщик — без меню, ставит все страницы
-sh <(wget -qO - https://raw.githubusercontent.com/StressOzz/Zapret-Manager/main/ZapretManager_LuCI.sh) light
+sh <(wget -qO - https://raw.githubusercontent.com/shuvarinov-stack/MANA/main/ZapretManager_LuCI.sh) light
 
 # установщик с выбором — меню страниц будет, а на втором экране сразу отмечен нужный вариант
-sh <(wget -qO - https://raw.githubusercontent.com/StressOzz/Zapret-Manager/main/ZapretManager_Select.sh) light
+sh <(wget -qO - https://raw.githubusercontent.com/shuvarinov-stack/MANA/main/ZapretManager_Select.sh) light
 ```
 
 | Слово | Что сделает установщик |
@@ -617,8 +606,8 @@ sh <(wget -qO - https://raw.githubusercontent.com/StressOzz/Zapret-Manager/main/
 
 | Сообщение или ситуация | Что делать |
 |---|---|
-| «Нужен терминал, чтобы выбрать страницы» | Установщик с выбором запущен не из обычного окна SSH. Запустите так: `wget -O /tmp/zm-select.sh https://raw.githubusercontent.com/StressOzz/Zapret-Manager/main/ZapretManager_Select.sh && sh /tmp/zm-select.sh` |
-| Команда ничего не скачивает | У провайдера не открывается GitHub. Добавьте зеркало перед адресом: `sh <(wget -qO - https://gh-proxy.org/https://raw.githubusercontent.com/StressOzz/Zapret-Manager/main/ZapretManager_Select.sh)` — полную панель установщик дальше скачает через зеркала сам |
+| «Нужен терминал, чтобы выбрать страницы» | Установщик с выбором запущен не из обычного окна SSH. Запустите так: `wget -O /tmp/zm-select.sh https://raw.githubusercontent.com/shuvarinov-stack/MANA/main/ZapretManager_Select.sh && sh /tmp/zm-select.sh` |
+| Команда ничего не скачивает | У провайдера не открывается GitHub. Добавьте зеркало перед адресом: `sh <(wget -qO - https://gh-proxy.org/https://raw.githubusercontent.com/shuvarinov-stack/MANA/main/ZapretManager_Select.sh)` — полную панель установщик дальше скачает через зеркала сам |
 | «Не удалось скачать установщик» | Нет интернета на роутере или не ответили ни GitHub, ни зеркала. Проверьте `ping -c 3 ya.ru` и запустите ещё раз |
 | «Панель в оперативную память не поставить: …» / вариант `[×]` | Причина — в сообщении. Мало памяти в `/tmp` — перезагрузите роутер или уберите страницы. `no_symlinks` — выполните `uci -q delete uhttpd.main.no_symlinks; uci -q delete uhttpd.zmweb.no_symlinks; uci commit uhttpd; /etc/init.d/uhttpd restart`. Нет `tar` или `gzip` — выберите `ram` или поставьте пакеты `tar` и `gzip` |
 | После перезагрузки пропала панель | Так работает режим `ram`. Запустите команду со словом `ram` — всё вернётся |
@@ -648,9 +637,9 @@ sh <(wget -qO - https://raw.githubusercontent.com/StressOzz/Zapret-Manager/main/
 | **`zms`** | Запускает консольную версию [Zapret-Manager.sh](https://github.com/StressOzz/Zapret-Manager) прямо в терминале — удобно, когда браузер не нужен. |
 
 > [!NOTE]
-> Нужна только версия **для SSH**, без веб-панели? Описание — [**readme_ssh.md**](https://github.com/StressOzz/Zapret-Manager/blob/main/readme_ssh.md), установка:
+> Нужна только версия **для SSH**, без веб-панели? Описание — [**readme_ssh.md**](https://github.com/shuvarinov-stack/MANA/blob/main/readme_ssh.md), установка:
 > ```
-> sh <(wget -qO - 'https://raw.githubusercontent.com/StressOzz/Zapret-Manager/main/Zapret-Manager.sh')
+> sh <(wget -qO - 'https://raw.githubusercontent.com/shuvarinov-stack/MANA/main/Zapret-Manager.sh')
 > ```
 
 ---
@@ -1872,13 +1861,9 @@ flowchart TD
 </details>
 
 <details>
-<summary><b>Установщик .bat не находит роутер или не подключается</b></summary>
+<summary>Windows не подключается</summary>
 
-- Проверьте, что компьютер подключён **к этому роутеру** (не к мобильному интернету и не через VPN — **выключите VPN на компьютере** на время установки).
-- Если установщик спросит адрес — введите адрес роутера (обычно `192.168.1.1`; он должен открываться в браузере).
-- Если файл исчез сразу после скачивания или не запускается — его удалил антивирус, см. предупреждение в разделе [Установка](#-установка).
-- Не получается — используйте **Способ 2 (через SSH)**: результат тот же.
-
+Проверьте адрес 192.168.10.1, доступность SSH и наличие клиента OpenSSH. При несовпадении ключа сервера остановитесь и проверьте его на роутере.
 </details>
 
 <details>
@@ -2049,7 +2034,7 @@ uci show uhttpd.zmweb
 Вернуть панель — та же команда со словом `ram` (настройки и расписания вернутся):
 
 ```sh
-sh <(wget -qO - https://raw.githubusercontent.com/StressOzz/Zapret-Manager/main/ZapretManager_LuCI.sh) ram
+sh <(wget -qO - https://raw.githubusercontent.com/shuvarinov-stack/MANA/main/ZapretManager_LuCI.sh) ram
 ```
 
 Чтобы панель переживала перезагрузки, выберите режим `light` или обычную установку — см. [Где держать панель](#где-держать-панель-flash-light-ram).
