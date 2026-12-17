@@ -1,6 +1,6 @@
 #!/bin/sh
 read -r _ _ ZM_NEW_VER <<'ZM_VERSION_EOF'
-# Version: 5.118
+# Version: 5.118.1
 ZM_VERSION_EOF
 set -e
 # Modified by shuvarinov-stack for MANA: branding and repository URLs.
@@ -238,7 +238,7 @@ fi
 CONF="/etc/config/zapret"
 ZM_VERSION="@ZM_VERSION@"
 ZM_SCRIPT_URL="https://raw.githubusercontent.com/shuvarinov-stack/MANA/refs/heads/main/ZapretManager_LuCI.sh"
-ZM_STATS_URL="http://89.191.225.101:8787"
+ZM_STATS_URL="" # MANA: external installation counter disabled
 ZM_STATS_IDF="/etc/zapret-manager.id"
 ZM_STATS_MARK="/etc/zm.counter"
 ZM_TERMS_FILE="/etc/zapret-manager.terms"
