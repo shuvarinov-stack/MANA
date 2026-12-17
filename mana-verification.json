@@ -1,0 +1,14 @@
+{
+  "scripts": "56b293d8b4b28085e556a7b272af438f8ac1b06f/35fa4cb525ee054756a14e6d56ef0052baa3963b/da75c676541cf22365cbd30c4851c6e7d0f7c324",
+  "archive": {
+    "passed": true,
+    "log": "reports/archive.md"
+  },
+  "independent": {
+    "passed": true,
+    "log": "reports/offline.md"
+  },
+  "router": {
+    "passed": false
+  }
+}
