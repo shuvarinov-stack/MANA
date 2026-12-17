@@ -9,6 +9,7 @@
     "log": "reports/offline.md"
   },
   "router": {
-    "passed": false
+    "passed": true,
+    "log": "reports/mt3000-rc2.md"
   }
 }
