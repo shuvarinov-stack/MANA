@@ -1,4 +1,4 @@
-# MANA · OpenWrt · 5.118 RC1
+# MANA · OpenWrt · 5.118 RC2
 
 Тестовая версия на основе Zapret Manager от StressOzz. [Изменения](https://github.com/shuvarinov-stack/MANA/commits/main/) · [Выпуски](https://github.com/shuvarinov-stack/MANA/releases) · [Панель готовности](MANA-live.html) (скачайте HTML и откройте в браузере).
 
