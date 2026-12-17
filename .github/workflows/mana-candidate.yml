@@ -17,5 +17,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          sha256sum ZapretManager_LuCI.sh Zapret-Manager.sh ZapretManager_Select.sh > SHA256SUMS
-          gh release create mana-5.118-rc1 --target "$GITHUB_SHA" --prerelease --title "MANA 5.118 RC1" --notes "Тестовый выпуск на основе Zapret Manager от StressOzz. Проверен синтаксис. Установка на GL-MT3000 пока не подтверждена. Требуется интернет для компонентов. См. LICENSE и NOTICE." ZapretManager_LuCI.sh Zapret-Manager.sh ZapretManager_Select.sh SHA256SUMS LICENSE NOTICE
+          git archive -o MANA-5.118-RC2.zip --prefix=MANA/ HEAD
+          sha256sum MANA-5.118-RC2.zip MANA-Windows.cmd tools/check-mt3000.sh ZapretManager_LuCI.sh Zapret-Manager.sh ZapretManager_Select.sh > SHA256SUMS
+          gh release create mana-5.118-rc2 --target "$GITHUB_SHA" --prerelease --title "MANA 5.118 RC2" --notes "Тестовый выпуск на основе Zapret Manager от StressOzz. Добавлен режим MANA_OFFLINE=1 со встроенными списками. Windows CMD рассчитан только на 192.168.10.1. Установка на GL-MT3000 пока не подтверждена. Требуется интернет для компонентов. См. LICENSE и NOTICE." ZapretManager_LuCI.sh Zapret-Manager.sh ZapretManager_Select.sh SHA256SUMS LICENSE NOTICE MANA-5.118-RC2.zip MANA-Windows.cmd tools/check-mt3000.sh
