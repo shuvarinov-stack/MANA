@@ -1,0 +1,54 @@
+name: MANA isolated OpenWrt ARM64 install
+on:
+  workflow_dispatch:
+  push:
+    branches: [mana-5.118.1-test]
+    paths:
+      - 'components/**'
+      - 'tools/inspect_components.py'
+      - 'tools/prepare_lab_packages.py'
+      - 'tools/run_component_lab.sh'
+      - '.github/workflows/mana-component-install.yml'
+permissions:
+  contents: read
+jobs:
+  lab:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify pinned assets and official rootfs
+        run: |
+          set -eu
+          uname -m | grep -x aarch64
+          python3 tools/stage_components.py --cache "$RUNNER_TEMP/mana-components"
+          base=https://downloads.openwrt.org/releases/24.10.7/targets/armsr/armv8
+          file=openwrt-24.10.7-armsr-armv8-rootfs.tar.gz
+          curl -fsSL "$base/sha256sums" -o "$RUNNER_TEMP/sums"
+          curl -fsSL "$base/$file" -o "$RUNNER_TEMP/$file"
+          (cd "$RUNNER_TEMP"; grep -F "$file" sums | sha256sum -c -)
+          docker import "$RUNNER_TEMP/$file" mana-component-lab:24.10.7
+      - name: Inspect all assets and retain metadata even on architecture mismatch
+        id: inspect
+        continue-on-error: true
+        run: python3 tools/inspect_components.py --cache "$RUNNER_TEMP/mana-components" --report "$RUNNER_TEMP/metadata.json"
+      - name: Prepare eligible IPK groups
+        run: python3 tools/prepare_lab_packages.py --cache "$RUNNER_TEMP/mana-components" --report "$RUNNER_TEMP/metadata.json" --out "$RUNNER_TEMP/mana-groups"
+      - name: Offline dependency preflight and isolated installation
+        id: install
+        continue-on-error: true
+        run: bash tools/run_component_lab.sh "$RUNNER_TEMP/mana-groups" mana-component-lab:24.10.7
+      - name: Enforce release gates
+        if: always()
+        env:
+          META: ${{ steps.inspect.outcome }}
+          INSTALL: ${{ steps.install.outcome }}
+        run: |
+          echo "Metadata: $META; isolated installation: $INSTALL"
+          test "$META" = success
+          test "$INSTALL" = success
+      - name: Delete staging cache
+        if: always()
+        run: rm -rf -- "$RUNNER_TEMP/mana-components" "$RUNNER_TEMP/mana-groups"

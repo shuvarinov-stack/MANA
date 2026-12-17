@@ -56,8 +56,8 @@ def elf(b):
         raise ValueError("Malformed ELF")
     machine = struct.unpack(("<" if b[5] == 1 else ">") + "H", b[18:20])[0]
     if (b[4], b[5], machine) != (2, 1, 183):
-        raise ValueError("Unexpected ELF architecture: " + str(machine))
-    return {"class": 64, "machine": "AArch64", "endianness": "little"}
+        return {"class": 32 if b[4] == 1 else 64, "machine": machine, "compatible": False}
+    return {"class": 64, "machine": "AArch64", "endianness": "little", "compatible": True}
 
 def ipk(b):
     outer = dict(members(b))
@@ -78,12 +78,13 @@ def ipk(b):
             if m.isfile():
                 f = t.extractfile(m)
                 h = f.read(64)
-                if elf(h):
-                    binaries.append(m.name)
+                e = elf(h)
+                if e:
+                    binaries.append({"path": m.name, **e})
                 if re.search(r"(license|copying|notice|copyright)", m.name, re.I):
                     notices.append(m.name)
     return {"package": c["Package"], "version": c["Version"],
-            "architecture": c["Architecture"], "depends": c.get("Depends", ""),
+            "architecture": c["Architecture"], "compatible": all(e["compatible"] for e in binaries), "depends": c.get("Depends", ""),
             "provides": c.get("Provides", ""), "elf_files": binaries,
             "notices": notices,
             "maintainer_scripts": sorted(k for k in cm if k in ("preinst", "postinst", "prerm", "postrm"))}
@@ -105,7 +106,7 @@ def inspect(p, a):
     if p.suffix == ".gz":
         with gzip.open(p, "rb") as f:
             e = elf(f.read(64))
-        if not e:
+        if not e or not e["compatible"]:
             raise ValueError("Expected ARM64 ELF")
         return {"elf": e}
     if p.suffix == ".tgz":
@@ -125,11 +126,16 @@ def main():
     report = []
     for a in lock["assets"]:
         p = args.cache / a["id"] / a["tag"] / a["filename"]
-        info = inspect(p, a)
-        report.append({"asset": a["filename"], **info})
+        try:
+            info = inspect(p, a)
+            compatible = all(q["compatible"] for q in info.get("packages", []))
+            report.append({"asset": a["filename"], "compatible": compatible, **info})
+        except (ValueError, KeyError, OSError, tarfile.TarError, zipfile.BadZipFile) as e:
+            report.append({"asset": a["filename"], "compatible": False, "error": str(e)})
     result = {"target": lock["target"], "scope": "static format, architecture and metadata only; no dependency resolution, ABI or runtime claim", "assets": report}
     args.report.write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result, indent=2))
+    return 0 if all(x["compatible"] for x in report) else 1
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
