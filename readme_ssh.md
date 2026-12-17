@@ -1,3 +1,13 @@
+# MANA · OpenWrt · 5.118 RC1
+
+Тестовая версия на основе Zapret Manager от StressOzz. [Изменения](https://github.com/shuvarinov-stack/MANA/commits/main/) · [Выпуски](https://github.com/shuvarinov-stack/MANA/releases) · [Панель готовности](MANA-live.html) (скачайте HTML и откройте в браузере).
+
+Перед установкой сделайте резервную копию OpenWrt и задайте пароль root. На GL-MT3000 версия пока не проверена. Компоненты сторонних разработчиков скачиваются отдельно. Скрытый режим 999 требует локального профиля /etc/mana/zapret-999. Исходный проект и лицензии указаны в [NOTICE](NOTICE) и [LICENSE](LICENSE).
+
+Ниже адаптированная документация оригинала. Адрес 192.168.1.1 в примерах замените на адрес своего роутера. Команды SSH устанавливают текущую версию main.
+
+---
+
 <h1 align="center">Универсальный менеджер для обхода блокировок на OpenWrt</h1>
 
 <div align="center">
@@ -57,7 +67,7 @@
 > 
 > Установите панель один раз — в SSH выполните команду:
 > ```
-> sh <(wget -qO - https://raw.githubusercontent.com/StressOzz/Zapret-Manager/main/ZapretManager_LuCI.sh)
+> sh <(wget -qO - https://raw.githubusercontent.com/shuvarinov-stack/MANA/main/ZapretManager_LuCI.sh)
 > ```
 > и откройте ссылку в брузере (например, `http://192.168.1.1:7788`) на компьютере или телефоне
 > также, в LuCI появится пункт **Zapret Manager**
@@ -136,7 +146,7 @@
 
 Для запуска **Zapret Manager** в **LuСI** или **в браузере**, выполните в **SSH**
 ```
-sh <(wget -qO - https://raw.githubusercontent.com/StressOzz/Zapret-Manager/main/ZapretManager_LuCI.sh)
+sh <(wget -qO - https://raw.githubusercontent.com/shuvarinov-stack/MANA/main/ZapretManager_LuCI.sh)
 ```
 или - запустите основной скрипт → Установить **Zapret Manager для WEB + LuCI**
 
@@ -152,12 +162,12 @@ sh <(wget -qO - https://raw.githubusercontent.com/StressOzz/Zapret-Manager/main/
 > [!IMPORTANT]
 > Если у Вас доступен **githubusercontent.com**:
 ```
-sh <(wget -qO - 'https://raw.githubusercontent.com/StressOzz/Zapret-Manager/main/Zapret-Manager.sh')
+sh <(wget -qO - 'https://raw.githubusercontent.com/shuvarinov-stack/MANA/main/Zapret-Manager.sh')
 ```
 > [!IMPORTANT]
 > Если у Вас **НЕ** доступен **githubusercontent.com**:
 ```
-rm -f /tmp/ZMS.sh && wget -T 10 -O /tmp/ZMS.sh "https://v4.gh-proxy.org/raw.githubusercontent.com/StressOzz/Zapret-Manager/refs/heads/main/files/proxy_zms.sh" && sh /tmp/ZMS.sh
+rm -f /tmp/ZMS.sh && wget -T 10 -O /tmp/ZMS.sh "https://v4.gh-proxy.org/raw.githubusercontent.com/shuvarinov-stack/MANA/refs/heads/main/files/proxy_zms.sh" && sh /tmp/ZMS.sh
 ```
 затем в **Меню управления доменами в hosts** выбрать **19** пункт, затем **11** пункт
 
@@ -199,8 +209,8 @@ zms
 
 В скрипте, в пункте 2, затем 0 - Тестировать стратегии для `YouTube` и Тестировать `v` и `Flowseal` стратегии
 
-- [Cтратегии для Youtube](https://github.com/StressOzz/Zapret-Manager/blob/main/Strategies_For_Youtube.md)
-- [Cтратегии используемые в скрипте](https://github.com/StressOzz/Zapret-Manager/blob/main/Strategies.md)
+- [Cтратегии для Youtube](https://github.com/shuvarinov-stack/MANA/blob/main/Strategies_For_Youtube.md)
+- [Cтратегии используемые в скрипте](https://github.com/shuvarinov-stack/MANA/blob/main/Strategies.md)
 
 ## 🔹 Telegram
 
