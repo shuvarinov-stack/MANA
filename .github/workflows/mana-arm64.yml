@@ -1,0 +1,99 @@
+name: MANA ARM64 upgrade
+on:
+  workflow_dispatch:
+  push:
+    branches: [mana-5.118.1-test]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify source and fetch official OpenWrt ARM64 rootfs
+        run: |
+          set -eu
+          python3 tools/verify_mana.py
+          base=https://downloads.openwrt.org/releases/24.10.7/targets/armsr/armv8
+          file=openwrt-24.10.7-armsr-armv8-rootfs.tar.gz
+          curl -fSsL "$base/sha256sums" -o sums
+          curl -fSsL "$base/$file" -o "$file"
+          grep -F "$file" sums | sha256sum -c -
+          docker import "$file" mana-test:offline
+      - name: Pin installed RC2 and extract its update functions
+        run: |
+          set -eu
+          curl -fsSL https://raw.githubusercontent.com/shuvarinov-stack/MANA/7a521792e6fcd1ffeb16bdbcad25ce2f2d2810dc/ZapretManager_LuCI.sh -o old.sh
+          echo '678dd6ed1758ffcdfc869d8cc87e097265686b7fd9d7b47cfa9c29b00940e893  old.sh' | sha256sum -c -
+          for f in _st_ver_lt _zm_panel_latest _zm_update_fetch do_zm_update; do
+            sed -n "/^${f}() {$/,/^}$/p" old.sh >> updater
+          done
+          grep '^_zm_newer()' old.sh >> updater
+          cat >> updater <<'CHECK'
+          ZM_VERSION=5.118
+          ZM_STATE_DIR=/opt/zapret-manager-luci/state
+          JOBS_DIR=/tmp/jobs
+          ZM_SCRIPT_URL="$(sed -n 's/^ZM_SCRIPT_URL="\(.*\)"$/\1/p' /opt/zapret-manager-luci/backend.sh)"
+          test "$ZM_SCRIPT_URL" = https://raw.githubusercontent.com/shuvarinov-stack/MANA/refs/heads/main/ZapretManager_LuCI.sh
+          _zm_gh_get() {
+            test "$1" = "$ZM_SCRIPT_URL" || return 1
+            if [ "$3" = 0-400 ]; then head -c 401 "$SOURCE" > "$2"; else cp "$SOURCE" "$2"; fi
+          }
+          SOURCE=/installer.sh
+          latest="$(_zm_panel_latest)"
+          test "$latest" = 5.118.1
+          _zm_newer "$latest"
+          if _zm_newer 1.0 || _zm_newer 5.118; then exit 1; fi
+          SOURCE=/tmp/broken
+          head -c 500 /installer.sh > "$SOURCE"
+          if _zm_update_fetch /tmp/invalid; then exit 1; fi
+          SOURCE=/installer.sh
+          echo keep > "$ZM_STATE_DIR/mana-test"
+          do_zm_update
+          for i in $(seq 1 140); do
+            [ -e /tmp/zm_update_install.sh ] || break
+            sleep 1
+          done
+          test ! -e /tmp/zm_update_install.sh
+          grep -F 'Готово: MANA' /tmp/zm_update_install.log
+          grep -Fx 'ZM_VERSION="5.118.1"' /opt/zapret-manager-luci/backend.sh
+          grep -F 'ZM_STATS_URL=""' /opt/zapret-manager-luci/backend.sh
+          grep -x keep "$ZM_STATE_DIR/mana-test"
+          CHECK
+      - name: Check HTTP and RPC registration on loopback only
+        run: |
+          set -eu
+          timeout 240 docker run --rm --network none --cap-drop ALL --security-opt=no-new-privileges --pids-limit 180 --memory=480m -v "$PWD/old.sh:/old.sh:ro" -v "$PWD/updater:/updater:ro" -v "$PWD/ZapretManager_LuCI.sh:/installer.sh:ro" mana-test:offline /bin/sh -ec '
+            cat /etc/openwrt_release
+            uname -m | grep -x aarch64
+            command -v uci
+            command -v opkg
+            mkdir -p /var/run/ubus /var/lock
+            /sbin/ubusd >/tmp/ubus.log 2>&1 &
+            sleep 1
+            ubus list
+            export MANA_OFFLINE=1
+            sh /old.sh </dev/null &
+            install_pid=$!
+            for i in $(seq 1 45); do
+              test -x /usr/libexec/rpcd/zapret-manager && break
+              sleep 1
+            done
+            test -x /usr/libexec/rpcd/zapret-manager
+            /sbin/rpcd -t 30 >/tmp/rpc.log 2>&1 &
+            sleep 2
+            ubus list zapret-manager | grep -x zapret-manager
+            wait "$install_pid"
+            sh -e /updater
+            /usr/sbin/uhttpd -f -h /www -I zm-webui.html -p 127.0.0.1:7788 -u /ubus >/tmp/http.log 2>&1 &
+            sleep 2
+            wget -T 8 -qO /tmp/page http://127.0.0.1:7788/
+            grep -F "<title>MANA</title>" /tmp/page
+            wget -T 8 -qO /tmp/app http://127.0.0.1:7788/zm/app.js
+            cmp /www/zm/app.js /tmp/app
+            ubus list zapret-manager | grep -x zapret-manager
+            echo "HTTP and RPC registration passed"
+          '
