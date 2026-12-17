@@ -1,0 +1,53 @@
+name: MANA Web and RPC smoke test
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify source and fetch official OpenWrt x86-64 rootfs
+        run: |
+          set -eu
+          python3 tools/verify_mana.py
+          base=https://downloads.openwrt.org/releases/24.10.7/targets/x86/64
+          file=openwrt-24.10.7-x86-64-rootfs.tar.gz
+          curl -fSsL "$base/sha256sums" -o sums
+          curl -fSsL "$base/$file" -o "$file"
+          grep -F "$file" sums | sha256sum -c -
+          docker import "$file" mana-test:offline
+      - name: Check HTTP and RPC registration on loopback only
+        run: |
+          set -eu
+          timeout 240 docker run --rm --network none --cap-drop ALL --security-opt=no-new-privileges --pids-limit 180 --memory=480m -v "$PWD/ZapretManager_LuCI.sh:/installer.sh:ro" mana-test:offline /bin/sh -ec '
+            cat /etc/openwrt_release
+            command -v uci
+            command -v opkg
+            mkdir -p /var/run/ubus /var/lock
+            /sbin/ubusd >/tmp/ubus.log 2>&1 &
+            sleep 1
+            ubus list
+            MANA_OFFLINE=1 sh /installer.sh </dev/null &
+            install_pid=$!
+            for i in $(seq 1 45); do
+              test -x /usr/libexec/rpcd/zapret-manager && break
+              sleep 1
+            done
+            test -x /usr/libexec/rpcd/zapret-manager
+            /sbin/rpcd -t 30 >/tmp/rpc.log 2>&1 &
+            sleep 2
+            ubus list zapret-manager | grep -x zapret-manager
+            wait "$install_pid"
+            /usr/sbin/uhttpd -f -h /www -I zm-webui.html -p 127.0.0.1:7788 -u /ubus >/tmp/http.log 2>&1 &
+            sleep 2
+            wget -T 8 -qO /tmp/page http://127.0.0.1:7788/
+            grep -F "<title>MANA</title>" /tmp/page
+            wget -T 8 -qO /tmp/app http://127.0.0.1:7788/zm/app.js
+            cmp /www/zm/app.js /tmp/app
+            ubus list zapret-manager | grep -x zapret-manager
+            echo "HTTP and RPC registration passed"
+          '
