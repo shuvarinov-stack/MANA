@@ -2,7 +2,7 @@
   "schema": 1,
   "date": "2026-12-17",
   "target": "OpenWrt 24.10.7, aarch64_cortex-a53, candidate only",
-  "source": "GitHub release asset API digest; bytes not yet independently verified",
+  "source": "GitHub release asset API digests, independently matched in CI run 50058930043 for the nine pinned files; not a signature or safety attestation",
   "assets": [
     {
       "id": "mihomo",
@@ -13,11 +13,13 @@
       "sha256": "c905e5b269be631c0b0335ea23e26693d168f01ffc6bedcd818f6e7fa86fcf94",
       "arch": "linux-arm64",
       "url": "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.35/mihomo-linux-arm64-v1.19.35.gz",
-      "license_review": "GPL-3.0 text at tag; repository metadata says MIT, discrepancy unresolved",
+      "license_review": "GPL-3.0 confirmed by tag LICENSE and README; repository-level MIT metadata conflicts; retain GPL conditions and review corresponding source and additional naming notice",
       "license_blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
       "license_url": "https://github.com/MetaCubeX/mihomo/blob/v1.19.35/LICENSE",
       "redistribution_approved": false,
-      "compatibility_verified": false
+      "compatibility_verified": false,
+      "integrity_verified_commit": "8507bb5f95e29a897e0afea9ef26a2e47439612a",
+      "integrity_run": "https://github.com/shuvarinov-stack/MANA/actions/runs/50058930043"
     },
     {
       "id": "metacubexd",
@@ -32,7 +34,9 @@
       "license_blob": "0e5028837118d11d27e94dca7bb7a5eab7e8f14c",
       "license_url": "https://github.com/MetaCubeX/metacubexd/blob/v1.280.2/LICENSE",
       "redistribution_approved": false,
-      "compatibility_verified": false
+      "compatibility_verified": false,
+      "integrity_verified_commit": "8507bb5f95e29a897e0afea9ef26a2e47439612a",
+      "integrity_run": "https://github.com/shuvarinov-stack/MANA/actions/runs/50058930043"
     },
     {
       "id": "magitrickle",
@@ -47,7 +51,9 @@
       "license_blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
       "license_url": "https://github.com/MagiTrickle/MagiTrickle/blob/0.9.1/LICENSE",
       "redistribution_approved": false,
-      "compatibility_verified": false
+      "compatibility_verified": false,
+      "integrity_verified_commit": "8507bb5f95e29a897e0afea9ef26a2e47439612a",
+      "integrity_run": "https://github.com/shuvarinov-stack/MANA/actions/runs/50058930043"
     },
     {
       "id": "zapret2-openwrt",
@@ -62,7 +68,9 @@
       "license_blob": "68cbc2ba2fbe5e7546f6c57df0d2193adc5e45b2",
       "license_url": "https://github.com/alex0310/zapret2-openwrt/blob/v1.0.9-r1/LICENSE",
       "redistribution_approved": false,
-      "compatibility_verified": false
+      "compatibility_verified": false,
+      "integrity_verified_commit": "8507bb5f95e29a897e0afea9ef26a2e47439612a",
+      "integrity_run": "https://github.com/shuvarinov-stack/MANA/actions/runs/50058930043"
     },
     {
       "id": "zapret-openwrt",
@@ -77,7 +85,9 @@
       "license_blob": "6f8f4cc5082d73b677d0433fa7e90cff22db086c",
       "license_url": "https://github.com/remittor/zapret-openwrt/blob/v72.20260307/LICENSE",
       "redistribution_approved": false,
-      "compatibility_verified": false
+      "compatibility_verified": false,
+      "integrity_verified_commit": "8507bb5f95e29a897e0afea9ef26a2e47439612a",
+      "integrity_run": "https://github.com/shuvarinov-stack/MANA/actions/runs/50058930043"
     },
     {
       "id": "byedpi",
@@ -88,11 +98,14 @@
       "sha256": "f027a48715acb4cefb5e80ac1f3e540838096fd176e55c6b11e85d09499bd81d",
       "arch": "aarch64_cortex-a53",
       "url": "https://github.com/DPITrickster/ByeDPI-OpenWrt/releases/download/v0.17.3-generic/byedpi_0.17.3_aarch64_cortex-a53.ipk",
-      "license_review": "Unconfirmed at packaging repository tag",
-      "license_blob": null,
-      "license_url": null,
+      "license_review": "Upstream hufrea/byedpi v0.17.3 MIT; package Makefile declares MIT, but packaging repository has no separate LICENSE at tag; patches and build provenance pending",
+      "license_blob": "342905d38be83e9d540deae14987896826a74858",
+      "license_url": "https://github.com/hufrea/byedpi/blob/v0.17.3/LICENSE",
       "redistribution_approved": false,
-      "compatibility_verified": false
+      "compatibility_verified": false,
+      "integrity_verified_commit": "8507bb5f95e29a897e0afea9ef26a2e47439612a",
+      "integrity_run": "https://github.com/shuvarinov-stack/MANA/actions/runs/50058930043",
+      "packaging_evidence": "https://github.com/DPITrickster/ByeDPI-OpenWrt/blob/v0.17.3-generic/byedpi/Makefile"
     },
     {
       "id": "netshift",
@@ -107,7 +120,9 @@
       "license_blob": "d159169d1050894d3ea3b98e1c965c4058208fe1",
       "license_url": "https://github.com/yandexru45/netshift/blob/0.9.16/LICENSE",
       "redistribution_approved": false,
-      "compatibility_verified": false
+      "compatibility_verified": false,
+      "integrity_verified_commit": "8507bb5f95e29a897e0afea9ef26a2e47439612a",
+      "integrity_run": "https://github.com/shuvarinov-stack/MANA/actions/runs/50058930043"
     },
     {
       "id": "netshift",
@@ -122,7 +137,9 @@
       "license_blob": "d159169d1050894d3ea3b98e1c965c4058208fe1",
       "license_url": "https://github.com/yandexru45/netshift/blob/0.9.16/LICENSE",
       "redistribution_approved": false,
-      "compatibility_verified": false
+      "compatibility_verified": false,
+      "integrity_verified_commit": "8507bb5f95e29a897e0afea9ef26a2e47439612a",
+      "integrity_run": "https://github.com/shuvarinov-stack/MANA/actions/runs/50058930043"
     },
     {
       "id": "netshift",
@@ -137,7 +154,9 @@
       "license_blob": "d159169d1050894d3ea3b98e1c965c4058208fe1",
       "license_url": "https://github.com/yandexru45/netshift/blob/0.9.16/LICENSE",
       "redistribution_approved": false,
-      "compatibility_verified": false
+      "compatibility_verified": false,
+      "integrity_verified_commit": "8507bb5f95e29a897e0afea9ef26a2e47439612a",
+      "integrity_run": "https://github.com/shuvarinov-stack/MANA/actions/runs/50058930043"
     }
   ]
 }

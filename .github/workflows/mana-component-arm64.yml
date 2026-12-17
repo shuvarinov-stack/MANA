@@ -1,0 +1,30 @@
+name: MANA component ARM64 metadata
+on:
+  workflow_dispatch:
+  push:
+    branches: [mana-5.118.1-test]
+    paths:
+      - 'components/**'
+      - 'tools/inspect_components.py'
+      - 'tools/stage_components.py'
+      - '.github/workflows/mana-component-arm64.yml'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Confirm native ARM64 runner
+        run: uname -m | grep -x aarch64
+      - name: Verify and inspect pinned packages
+        run: |
+          set -eu
+          python3 tools/stage_components.py --cache "$RUNNER_TEMP/mana-components"
+          python3 tools/inspect_components.py --cache "$RUNNER_TEMP/mana-components" --report "$RUNNER_TEMP/metadata.json"
+      - name: Discard binary cache
+        if: always()
+        run: rm -rf -- "$RUNNER_TEMP/mana-components"
