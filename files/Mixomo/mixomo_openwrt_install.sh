@@ -1,4 +1,5 @@
 #!/bin/sh
+# Modified by shuvarinov-stack for MANA: config source.
 
 SCRIPT_VERSION="v0.2.0-alpha"
 
@@ -1424,7 +1425,7 @@ main() {
     install_magitrickle || step_fail
 ###################################################################################################
 CONFIG_PATH="/etc/magitrickle/state/config.yaml"
-confGIT="https://raw.githubusercontent.com/StressOzz/Zapret-Manager/refs/heads/main/files/MagiTrickle/configAD.yaml"
+confGIT="https://raw.githubusercontent.com/shuvarinov-stack/MANA/refs/heads/main/files/MagiTrickle/configAD.yaml"
 
 echo "Установка списка для MagiTrickle"
 
